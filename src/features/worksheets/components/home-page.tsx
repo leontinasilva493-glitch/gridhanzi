@@ -84,8 +84,34 @@ export function HomePage() {
           ><UiText>{"Look up the strokes before adding a character to your worksheet."}</UiText></TaskLink>
         </section>
 
-        <section className="hs-container mt-5 grid" aria-label="Hanzi Gacha">
-          <ToolLink href="/hanzi-gacha" icon={Sparkles} title="Hanzi Gacha: Chinese Character Collection Game"><UiText>{"Draw and collect Hanzi cards, explore their meanings, and turn your favourites into a printable worksheet."}</UiText></ToolLink>
+        <section className="hs-container mt-5" aria-label="Free Chinese Learning Tools">
+          <div className="hs-card flex flex-wrap items-center justify-between gap-4 border-hs-line bg-hs-paper p-5">
+            <div className="max-w-2xl">
+              <p className="hs-kicker"><UiText>{"Free browser tools"}</UiText></p>
+              <h2 className="hs-display mt-1 text-xl font-bold text-hs-ink">
+                <Link href="/tools" className="hover:text-hs-seal">
+                  <UiText>{"Chinese Learning Tools: Pinyin, Flashcards, Dictation & Names"}</UiText>
+                </Link>
+              </h2>
+              <p className="mt-1 text-sm leading-6 text-hs-muted">
+                <UiText>{"Convert Hanzi to Pinyin, build printable flashcards, run a listening dictation check, or pick a Chinese name to practise on Tian Zi Ge paper."}</UiText>
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/tools/chinese-to-pinyin-converter" className="hs-secondary-button text-sm">
+                Pinyin Converter
+              </Link>
+              <Link href="/tools/chinese-flashcards" className="hs-secondary-button text-sm">
+                Flashcards PDF
+              </Link>
+              <Link href="/tools/chinese-dictation" className="hs-secondary-button text-sm">
+                Dictation
+              </Link>
+              <Link href="/tools" className="hs-primary-button text-sm">
+                All tools <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </div>
         </section>
 
         <section className="hs-container hs-content-visibility py-14" aria-labelledby="learning-guides-title">
@@ -148,6 +174,11 @@ export function HomePage() {
               icon={Languages}
               title="English to Chinese writing practice"
             ><UiText>{"Begin with English vocabulary, then review the matched Hanzi and Pinyin."}</UiText></ToolLink>
+            <ToolLink
+              href="/hanzi-gacha"
+              icon={Sparkles}
+              title="Hanzi Gacha: character collection game"
+            ><UiText>{"Draw Hanzi cards for fun and send favourites into a practice sheet."}</UiText></ToolLink>
           </div>
         </section>
 

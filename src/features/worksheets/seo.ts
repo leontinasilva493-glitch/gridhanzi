@@ -1,6 +1,7 @@
 import { learningDirectoryPaths } from "./learning-directories";
 import { p1GuidePaths } from "./p1-learning-pages";
 import { hskWritingGroupPaths } from "./hsk-writing-groups";
+import { toolPagePaths } from "./tools-data";
 import type { Metadata } from "next";
 
 import { worksheetTemplates } from "./data";
@@ -29,6 +30,7 @@ export function buildPublicSitemapPaths(): string[] {
   return [
     "/",
     "/generator",
+    ...toolPagePaths,
     "/hanzi-gacha",
     "/huong-dan-tao-giay-luyen-viet-tieng-trung",
     "/english-to-chinese-writing-practice",

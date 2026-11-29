@@ -8,7 +8,7 @@ import { buildPublicSitemapPaths, toAbsoluteUrl } from "./seo";
 export function sitemapPriority(pathname: string): number {
   if (pathname === "/") return 1;
   if (["/generator", "/zh/generator", "/english-to-chinese-writing-practice"].includes(pathname)) return 0.9;
-  if (["/templates", "/grids", "/stroke-order", "/hsk", "/hsk-level-checker", "/compare", "/for-teachers", "/chinese-character-components"].includes(pathname)) return 0.8;
+  if (["/tools", "/templates", "/grids", "/stroke-order", "/hsk", "/hsk-level-checker", "/compare", "/for-teachers", "/chinese-character-components"].includes(pathname)) return 0.8;
   return 0.7;
 }
 
