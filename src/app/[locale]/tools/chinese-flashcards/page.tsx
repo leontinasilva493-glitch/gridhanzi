@@ -8,9 +8,9 @@ import { StructuredData } from "@/features/worksheets/components/structured-data
 import { buildPageSeoMetadata, toAbsoluteUrl } from "@/features/worksheets/seo";
 
 const PATH = "/tools/chinese-flashcards";
-const TITLE = "Printable Chinese Flashcards Maker (Free A4 & Letter PDF)";
+const TITLE = "Printable Chinese Flashcards – Free PDF Maker";
 const DESCRIPTION =
-  "Create free printable Chinese flashcards from your own word list or HSK starter sets. Include Hanzi, Pinyin, and English or make Hanzi-only recall cards in PDF.";
+  "Make free printable Chinese flashcards from your own words or HSK 2.0/3.0 lists. Print Hanzi, Pinyin & English or Hanzi-only recall cards on A4 or US Letter.";
 
 const hskQuickLinks = [
   { href: "/templates/hsk-3-0-level-1-writing", label: "HSK 3.0 Level 1 (30 words)" },
@@ -132,7 +132,7 @@ export default function Page() {
         <section className="hs-card mt-10 border-hs-line bg-white p-6 sm:p-8" aria-labelledby="how-flashcards-work">
           <p className="hs-kicker">Practical printing &amp; study tips</p>
           <h2 id="how-flashcards-work" className="hs-display mt-1 text-2xl font-bold text-hs-ink">
-            How to print and study paper Chinese flashcards effectively
+            How to print and cut Chinese flashcards (A4 &amp; US Letter)
           </h2>
           <div className="mt-5 grid gap-5 md:grid-cols-3">
             <div className="rounded border border-hs-line bg-hs-paper p-4">
@@ -215,7 +215,7 @@ export default function Page() {
         <section className="hs-card mt-8 border-hs-line bg-hs-paper p-6 sm:p-8" aria-labelledby="flashcards-faq-heading">
           <p className="hs-kicker">Questions &amp; answers</p>
           <h2 id="flashcards-faq-heading" className="hs-display mt-1 text-2xl font-bold text-hs-ink">
-            Frequently asked questions
+            Printable Chinese Flashcards FAQ
           </h2>
           <div className="mt-5 grid gap-6 md:grid-cols-2">
             {faqs.map((item) => (

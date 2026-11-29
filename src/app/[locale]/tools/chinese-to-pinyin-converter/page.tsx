@@ -8,9 +8,9 @@ import { StructuredData } from "@/features/worksheets/components/structured-data
 import { buildPageSeoMetadata, toAbsoluteUrl } from "@/features/worksheets/seo";
 
 const PATH = "/tools/chinese-to-pinyin-converter";
-const TITLE = "Chinese to Pinyin Converter (Tone Marks & Numbers)";
+const TITLE = "Chinese to Pinyin Converter – Free Tone Marks";
 const DESCRIPTION =
-  "Convert Simplified or Traditional Chinese text into Pinyin with tone marks or tone numbers. Copy results or send your words directly to a printable worksheet PDF.";
+  "Free Hanzi to Pinyin converter for Simplified & Traditional Chinese. Get tone marks, tone numbers, or ruby Pinyin, then export a worksheet PDF. No sign-up.";
 
 const polyphoneExamples = [
   { char: "长", wordA: "长城 (Chángchéng · Great Wall)", wordB: "成长 (chéngzhǎng · grow up)", note: "cháng = long; zhǎng = grow or elder" },
@@ -229,7 +229,7 @@ export default function Page() {
         <section className="hs-card mt-8 border-hs-line bg-hs-paper p-6 sm:p-8" aria-labelledby="pinyin-faq-heading">
           <p className="hs-kicker">Questions &amp; answers</p>
           <h2 id="pinyin-faq-heading" className="hs-display mt-1 text-2xl font-bold text-hs-ink">
-            Frequently asked questions
+            Chinese to Pinyin Converter FAQ
           </h2>
           <div className="mt-5 grid gap-6 md:grid-cols-2">
             {faqs.map((item) => (

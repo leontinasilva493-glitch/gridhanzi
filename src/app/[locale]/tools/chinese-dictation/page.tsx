@@ -8,9 +8,9 @@ import { StructuredData } from "@/features/worksheets/components/structured-data
 import { buildPageSeoMetadata, toAbsoluteUrl } from "@/features/worksheets/seo";
 
 const PATH = "/tools/chinese-dictation";
-const TITLE = "Chinese Dictation (Tingxie) Practice & Printable Quiz PDF";
+const TITLE = "Chinese Dictation Practice (Tingxie) – Free Audio";
 const DESCRIPTION =
-  "Practise Chinese dictation (听写) with browser Mandarin audio, step-by-step character reveal, and one-click printable recall worksheets for home or classroom tests.";
+  "Free online Chinese dictation (听写) practice: listen to Mandarin audio, write Hanzi from memory, check strokes, or print a blank HSK Tingxie quiz PDF. No sign-up.";
 
 const homophonePairs = [
   { pair: "在 / 再", pinyin: "zài", diff: "在 marks location or ongoing action (在家); 再 means again (再见).", compareHref: "/compare/zai-vs-zai" },

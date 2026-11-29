@@ -10,9 +10,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const title = "Free Chinese Learning Tools – Pinyin, Flashcards & PDFs";
+  const title = "Free Chinese Learning Tools – Pinyin, HSK & PDFs";
   const description =
-    "Free browser tools for Chinese learners and teachers: Chinese to Pinyin converter, printable flashcards, dictation practice, stroke order, and Tian Zi Ge worksheets.";
+    "Free browser tools for Chinese learners and teachers: Hanzi to Pinyin converter, printable flashcards, Tingxie dictation, stroke order, HSK checker, and PDF worksheets.";
   const seo = buildPageSeoMetadata(envConfigs.app_url, "/tools", locale, {
     title,
     description,
