@@ -29,6 +29,33 @@ const categoryMeta = [
   },
 ] as const;
 
+const hubFaqs = [
+  {
+    q: "Are all GridHanzi Chinese learning tools free to use?",
+    a: "Yes. Every tool on this page—including the worksheet generator, Pinyin converter, printable flashcards, dictation drill, stroke order lookup, and HSK level checker—is free in the browser with no account or subscription.",
+  },
+  {
+    q: "Do I need to install Chinese fonts or software to print PDFs?",
+    a: "No. Worksheets, flashcards, and blank Tian Zi Ge or Mi Zi Ge sheets export as standard A4 or US Letter PDFs directly from your browser.",
+  },
+  {
+    q: "Can I use Simplified and Traditional Chinese across these tools?",
+    a: "Yes. The Pinyin converter accepts both Simplified and Traditional input, and the worksheet generator lets you switch between Mainland Simplified and Taiwan Traditional before exporting.",
+  },
+  {
+    q: "Which tool should a complete beginner start with?",
+    a: "Start with Blank Tian Zi Ge PDFs or the Stroke Order Lookup for your first 10–20 characters, then use the Worksheet Generator in Learn mode so each row shows stroke guides and Pinyin.",
+  },
+  {
+    q: "How do teachers prepare a weekly class packet using these tools?",
+    a: "Paste the lesson word list into the HSK Level Checker or Pinyin Converter to verify readings, print a tracing worksheet for homework, print a flashcard set for pair review, and use the Dictation tool for Friday's Tingxie quiz.",
+  },
+  {
+    q: "Does GridHanzi store my class word lists or student names?",
+    a: "No. Word lists and preview settings stay in your own browser storage so you can resume editing on the same device without creating an account.",
+  },
+];
+
 export function ToolsHubPage() {
   const pageUrl = toAbsoluteUrl(envConfigs.app_url, "/tools");
 
@@ -72,6 +99,15 @@ export function ToolsHubPage() {
                 item: pageUrl,
               },
             ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: hubFaqs.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
           },
         ]}
       />
@@ -148,11 +184,62 @@ export function ToolsHubPage() {
           })}
         </div>
 
-        <section className="hs-card mt-12 border-hs-line bg-hs-paper p-6">
-          <h2 className="hs-display text-2xl font-bold text-hs-ink">How these tools work together</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-hs-muted">
-            Most learners start with a vocabulary list from a textbook or HSK syllabus. You can check Pinyin or HSK level first, practise listening in the dictation tool, and then send the exact same words into the worksheet generator to print Tian Zi Ge sheets or flashcards.
+        <section className="hs-card mt-12 border-hs-line bg-white p-6 sm:p-8" aria-labelledby="tools-workflow-heading">
+          <p className="hs-kicker">Match the tool to your goal</p>
+          <h2 id="tools-workflow-heading" className="hs-display mt-1 text-2xl font-bold text-hs-ink">
+            Which Chinese learning tool should you use first?
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-7 text-hs-muted">
+            Most learners waste time switching between disconnected apps. Each GridHanzi tool hands its vocabulary list forward so the words you check today become the sheet you print tonight.
           </p>
+          <div className="mt-5 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-hs-line text-hs-ink">
+                  <th className="py-2.5 pr-4 font-bold">If you are…</th>
+                  <th className="py-2.5 pr-4 font-bold">Start here</th>
+                  <th className="py-2.5 font-bold">Next step</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-hs-line text-hs-muted">
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-hs-ink">A teacher preparing a weekly handout</td>
+                  <td className="py-3 pr-4"><Link href="/generator" className="font-semibold text-hs-link underline">Worksheet Generator</Link></td>
+                  <td className="py-3">Print a <Link href="/tools/chinese-flashcards" className="text-hs-link underline">Flashcard PDF</Link> for pair work and a <Link href="/tools/chinese-dictation" className="text-hs-link underline">Tingxie quiz</Link> for Friday.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-hs-ink">A parent helping a child with Tingxie (听写)</td>
+                  <td className="py-3 pr-4"><Link href="/tools/chinese-dictation" className="font-semibold text-hs-link underline">Chinese Dictation</Link></td>
+                  <td className="py-3">Check tricky characters in <Link href="/stroke-order" className="text-hs-link underline">Stroke Order</Link>, then print a <Link href="/grids/tian-zi-ge" className="text-hs-link underline">Tian Zi Ge PDF</Link>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-hs-ink">Studying for HSK 2.0 or HSK 3.0</td>
+                  <td className="py-3 pr-4"><Link href="/hsk-level-checker" className="font-semibold text-hs-link underline">HSK Level Checker</Link></td>
+                  <td className="py-3">Drill official writing groups in <Link href="/hsk/3-0-writing-characters" className="text-hs-link underline">HSK 3.0 Writing Characters</Link>.</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-hs-ink">Reading a Chinese passage with unknown words</td>
+                  <td className="py-3 pr-4"><Link href="/tools/chinese-to-pinyin-converter" className="font-semibold text-hs-link underline">Chinese to Pinyin Converter</Link></td>
+                  <td className="py-3">Extract the new words straight into a custom Pinyin + Hanzi practice sheet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="hs-card mt-8 border-hs-line bg-hs-paper p-6 sm:p-8" aria-labelledby="tools-faq-heading">
+          <p className="hs-kicker">Questions &amp; answers</p>
+          <h2 id="tools-faq-heading" className="hs-display mt-1 text-2xl font-bold text-hs-ink">
+            Frequently asked questions about GridHanzi tools
+          </h2>
+          <div className="mt-5 grid gap-6 md:grid-cols-2">
+            {hubFaqs.map((item) => (
+              <div key={item.q}>
+                <h3 className="font-bold text-hs-ink">{item.q}</h3>
+                <p className="mt-1.5 text-sm leading-6 text-hs-muted">{item.a}</p>
+              </div>
+            ))}
+          </div>
         </section>
       </main>
     </PublicPageShell>
