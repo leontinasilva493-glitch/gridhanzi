@@ -46,6 +46,15 @@ const hskMenuLinks = [
   ["HSK 3.0 Exam Guide", "/hsk/3-0-exam-guide"],
 ] as const;
 
+const toolsMenuLinks = [
+  ["All Chinese Tools", "/tools"],
+  ["Chinese to Pinyin Converter", "/tools/chinese-to-pinyin-converter"],
+  ["Printable Flashcards", "/tools/chinese-flashcards"],
+  ["Chinese Dictation (Tingxie)", "/tools/chinese-dictation"],
+  ["Chinese Name Generator", "/tools/chinese-name-generator"],
+  ["Worksheet Generator", "/generator"],
+] as const;
+
 const navMenus = [
   {
     label: "Templates",
@@ -66,6 +75,11 @@ const navMenus = [
     label: "HSK",
     key: "hsk",
     links: hskMenuLinks,
+  },
+  {
+    label: "Tools",
+    key: "tools",
+    links: toolsMenuLinks,
   },
 ] as const;
 
@@ -91,7 +105,6 @@ export function HanziSiteHeader({ active }: { active?: string }) {
           {navMenus.map((menu) => (
             <DesktopNavMenu key={menu.key} menu={menu} active={active} />
           ))}
-          <Link href="/tools" aria-current={active === "tools" ? "page" : undefined} className={cn("relative flex items-center whitespace-nowrap px-2 text-sm font-medium text-hs-ink transition-colors hover:text-hs-seal xl:px-4", active === "tools" && "text-hs-seal after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-hs-seal")}><UiText>{"Tools"}</UiText></Link>
         </DesktopNavigation>
 
         <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
@@ -116,7 +129,6 @@ export function HanziSiteHeader({ active }: { active?: string }) {
               {navMenus.map((menu) => (
                 <MobileNavMenu key={menu.key} menu={menu} />
               ))}
-              <Link href="/tools" aria-current={active === "tools" ? "page" : undefined} className="block rounded border-t border-hs-line px-3 py-2.5 text-sm font-medium text-hs-ink hover:bg-hs-hover hover:text-hs-seal"><UiText>{"Tools"}</UiText></Link>
               {active !== "generator" ? (
                 <div className="border-t border-hs-line p-2">
                   <Link href="/generator" className="hs-primary-button w-full text-sm"><UiText>{"Create Worksheet"}</UiText></Link>
