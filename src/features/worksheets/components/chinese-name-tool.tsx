@@ -29,25 +29,25 @@ export function ChineseNameTool() {
   );
 
   return (
-    <section aria-labelledby="name-generator-heading" className="mt-8 space-y-6">
-      <div className="hs-card border-hs-line bg-hs-paper p-5 sm:p-6">
-        <h2 id="name-generator-heading" className="hs-display text-2xl font-bold text-hs-ink">
+    <section aria-labelledby="name-generator-heading" className="mt-4 space-y-4 sm:mt-8 sm:space-y-6">
+      <div className="hs-card border-hs-line bg-hs-paper p-4 sm:p-6">
+        <h2 id="name-generator-heading" className="hs-display text-lg font-bold text-hs-ink sm:text-2xl">
           Match your name and style
         </h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="mt-3 grid gap-3 sm:mt-4 md:grid-cols-3 md:gap-4">
           <label className="block text-sm font-semibold text-hs-ink">
             Your English name
             <input
               value={englishName}
               onChange={(event) => setEnglishName(event.target.value.slice(0, 40))}
               placeholder="e.g. Alex, Claire, David"
-              className="mt-1.5 h-11 w-full rounded border border-hs-line bg-white px-3 text-base font-normal text-hs-ink outline-none focus:border-hs-link"
+              className="mt-1 h-11 w-full rounded border border-hs-line bg-white px-3 text-base font-normal text-hs-ink outline-none focus:border-hs-link"
             />
           </label>
 
           <div className="text-sm font-semibold text-hs-ink">
             Tone / gender preference
-            <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+            <div className="mt-1 grid grid-cols-3 gap-1.5">
               {(
                 [
                   ["neutral", "Neutral"],
@@ -60,7 +60,7 @@ export function ChineseNameTool() {
                   type="button"
                   aria-pressed={gender === value}
                   onClick={() => setGender(value)}
-                  className={`h-11 rounded border text-xs font-semibold ${
+                  className={`min-h-10 rounded border text-xs font-semibold ${
                     gender === value
                       ? "border-hs-seal bg-hs-seal text-white"
                       : "border-hs-line bg-white text-hs-ink hover:border-hs-seal"
@@ -74,14 +74,14 @@ export function ChineseNameTool() {
 
           <div className="text-sm font-semibold text-hs-ink">
             Meaning style
-            <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+            <div className="mt-1 grid grid-cols-2 gap-1.5">
               {STYLE_OPTIONS.map((opt) => (
                 <button
                   key={opt.value}
                   type="button"
                   aria-pressed={style === opt.value}
                   onClick={() => setStyle(opt.value)}
-                  className={`rounded border px-2.5 py-2 text-left text-xs font-semibold ${
+                  className={`min-h-10 rounded border px-2.5 py-2 text-left text-xs font-semibold ${
                     style === opt.value
                       ? "border-hs-seal bg-hs-seal text-white"
                       : "border-hs-line bg-white text-hs-ink hover:border-hs-seal"

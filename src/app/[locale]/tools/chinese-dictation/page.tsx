@@ -116,8 +116,8 @@ export default function Page() {
         ]}
       />
 
-      <main className="hs-container pb-16 pt-6">
-        <nav aria-label="Breadcrumb" className="text-sm text-hs-muted">
+      <main className="hs-container pb-16 pt-4 sm:pt-6">
+        <nav aria-label="Breadcrumb" className="text-xs text-hs-muted sm:text-sm">
           <Link href="/" className="hover:text-hs-seal">Home</Link>
           <span aria-hidden="true"> / </span>
           <Link href="/tools" className="hover:text-hs-seal">Tools</Link>
@@ -125,13 +125,13 @@ export default function Page() {
           <span aria-current="page" className="text-hs-ink">Chinese Dictation (Tingxie)</span>
         </nav>
 
-        <header className="mt-4 max-w-4xl">
+        <header className="mt-2.5 max-w-4xl sm:mt-4">
           <p className="hs-kicker">Listen, write on paper, check strokes</p>
-          <h1 className="hs-display mt-2 text-4xl font-bold leading-tight text-hs-ink sm:text-5xl">
+          <h1 className="hs-display mt-1.5 text-2xl font-bold leading-tight text-hs-ink sm:mt-2 sm:text-4xl lg:text-5xl">
             Chinese Dictation (Tingxie 听写) Practice
           </h1>
-          <p className="mt-3 text-lg leading-8 text-hs-muted">
-            Paste your weekly vocabulary list or pick a starter set. Play each word aloud, write the characters on paper without looking, reveal the answer to check your strokes, or print a blank recall sheet.
+          <p className="mt-2 text-sm leading-6 text-hs-muted sm:mt-3 sm:text-lg sm:leading-8">
+            Play each word aloud, write the characters on paper without looking, reveal to check strokes, or print a blank Tingxie quiz sheet.
           </p>
         </header>
 

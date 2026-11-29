@@ -112,38 +112,38 @@ export function ToolsHubPage() {
         ]}
       />
 
-      <main className="hs-container pb-16 pt-6">
-        <nav aria-label="Breadcrumb" className="text-sm text-hs-muted">
+      <main className="hs-container pb-16 pt-4 sm:pt-6">
+        <nav aria-label="Breadcrumb" className="text-xs text-hs-muted sm:text-sm">
           <Link href="/" className="hover:text-hs-seal">Home</Link>
           <span aria-hidden="true"> / </span>
           <span aria-current="page" className="text-hs-ink">Tools</span>
         </nav>
 
-        <header className="mt-4 max-w-4xl border-b border-hs-line pb-8">
+        <header className="mt-2.5 max-w-4xl border-b border-hs-line pb-5 sm:mt-4 sm:pb-8">
           <p className="hs-kicker">Browser-based · no sign-up</p>
-          <h1 className="hs-display mt-2 text-4xl font-bold leading-tight text-hs-ink sm:text-5xl">
+          <h1 className="hs-display mt-1.5 text-2xl font-bold leading-tight text-hs-ink sm:mt-2 sm:text-4xl lg:text-5xl">
             Free Chinese Learning &amp; Writing Tools
           </h1>
-          <p className="mt-4 text-lg leading-8 text-hs-muted">
+          <p className="mt-2 text-sm leading-6 text-hs-muted sm:mt-4 sm:text-lg sm:leading-8">
             Every tool here runs in your browser and connects to the printable worksheet generator. Convert text to Pinyin, build flashcards, run a dictation drill, or check HSK levels without creating an account.
           </p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            <Link href="/tools/chinese-to-pinyin-converter" className="hs-primary-button text-sm">
-              Chinese to Pinyin Converter
+          <div className="mt-4 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:mt-5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+            <Link href="/tools/chinese-to-pinyin-converter" className="hs-primary-button min-h-10 shrink-0 whitespace-nowrap px-3.5 text-xs sm:min-h-11 sm:px-4 sm:text-sm">
+              Pinyin Converter
             </Link>
-            <Link href="/tools/chinese-flashcards" className="hs-secondary-button text-sm">
-              Printable Flashcards
+            <Link href="/tools/chinese-flashcards" className="hs-secondary-button min-h-10 shrink-0 whitespace-nowrap px-3.5 text-xs sm:min-h-11 sm:px-4 sm:text-sm">
+              Flashcards PDF
             </Link>
-            <Link href="/tools/chinese-dictation" className="hs-secondary-button text-sm">
-              Chinese Dictation (Tingxie)
+            <Link href="/tools/chinese-dictation" className="hs-secondary-button min-h-10 shrink-0 whitespace-nowrap px-3.5 text-xs sm:min-h-11 sm:px-4 sm:text-sm">
+              Dictation (Tingxie)
             </Link>
-            <Link href="/generator" className="hs-secondary-button text-sm">
+            <Link href="/generator" className="hs-secondary-button min-h-10 shrink-0 whitespace-nowrap px-3.5 text-xs sm:min-h-11 sm:px-4 sm:text-sm">
               Worksheet Generator
             </Link>
           </div>
         </header>
 
-        <div className="mt-10 space-y-12">
+        <div className="mt-6 space-y-10 sm:mt-10 sm:space-y-12">
           {categoryMeta.map((group) => {
             const items = toolDirectoryItems.filter((item) => item.category === group.id);
             return (

@@ -49,19 +49,19 @@ export function PinyinConverterTool() {
   }
 
   return (
-    <section aria-labelledby="pinyin-tool-heading" className="mt-8 grid gap-6 lg:grid-cols-2">
-      <div className="hs-card border-hs-line bg-hs-paper p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+    <section aria-labelledby="pinyin-tool-heading" className="mt-4 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-2">
+      <div className="hs-card border-hs-line bg-hs-paper p-4 sm:p-6">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <label htmlFor="pinyin-input" id="pinyin-tool-heading" className="text-sm font-bold text-hs-ink">
             Chinese text (Simplified or Traditional)
           </label>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {SAMPLE_TEXTS.map((sample) => (
               <button
                 key={sample.label}
                 type="button"
                 onClick={() => setInput(sample.text)}
-                className="rounded border border-hs-line bg-white px-2.5 py-1 text-xs font-semibold text-hs-ink hover:border-hs-seal hover:text-hs-seal"
+                className="min-h-10 shrink-0 rounded border border-hs-line bg-white px-3 py-1.5 text-xs font-semibold text-hs-ink hover:border-hs-seal hover:text-hs-seal"
               >
                 {sample.label}
               </button>
@@ -72,17 +72,17 @@ export function PinyinConverterTool() {
           id="pinyin-input"
           value={input}
           onChange={(event) => setInput(event.target.value.slice(0, 600))}
-          rows={6}
+          rows={3}
           placeholder="Paste Chinese characters or a short vocabulary list…"
-          className="mt-3 w-full rounded border border-hs-line bg-white p-3.5 text-lg leading-8 text-hs-ink outline-none focus:border-hs-link focus:ring-2 focus:ring-hs-link/15"
+          className="mt-2.5 w-full rounded border border-hs-line bg-white p-3 text-base leading-7 text-hs-ink outline-none focus:border-hs-link focus:ring-2 focus:ring-hs-link/15 sm:mt-3 sm:min-h-[168px] sm:p-3.5 sm:text-lg sm:leading-8"
         />
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-hs-muted">
-          <span>{Array.from(input).length} / 600 characters · runs locally in your browser</span>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-hs-muted">
+          <span>{Array.from(input).length} / 600 chars · runs offline</span>
           {input ? (
             <button
               type="button"
               onClick={() => setInput("")}
-              className="font-semibold text-hs-link underline hover:text-hs-seal"
+              className="inline-flex min-h-10 items-center px-2 font-semibold text-hs-link underline hover:text-hs-seal"
             >
               Clear
             </button>
@@ -90,16 +90,16 @@ export function PinyinConverterTool() {
         </div>
       </div>
 
-      <div className="hs-card flex flex-col justify-between border-hs-line bg-white p-5 sm:p-6">
+      <div className="hs-card flex flex-col justify-between border-hs-line bg-white p-4 sm:p-6">
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <span className="text-sm font-bold text-hs-ink">Pinyin output</span>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Pinyin format">
+            <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap" role="group" aria-label="Pinyin format">
               {(
                 [
                   ["tone-marks", "Tone marks"],
-                  ["tone-numbers", "Tone numbers"],
-                  ["paired", "Hanzi + Pinyin"],
+                  ["tone-numbers", "Numbers"],
+                  ["paired", "Ruby"],
                 ] as const
               ).map(([value, label]) => (
                 <button
@@ -107,7 +107,7 @@ export function PinyinConverterTool() {
                   type="button"
                   aria-pressed={format === value}
                   onClick={() => setFormat(value)}
-                  className={`rounded border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                  className={`min-h-10 rounded border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                     format === value
                       ? "border-hs-seal bg-hs-seal text-white"
                       : "border-hs-line bg-hs-paper text-hs-ink hover:border-hs-seal"
@@ -121,7 +121,7 @@ export function PinyinConverterTool() {
 
           <div
             aria-live="polite"
-            className="mt-3 min-h-[156px] rounded border border-hs-line bg-hs-paper/60 p-4 text-base leading-8 text-hs-ink"
+            className="mt-2.5 min-h-[96px] rounded border border-hs-line bg-hs-paper/60 p-3.5 text-base leading-7 text-hs-ink sm:mt-3 sm:min-h-[156px] sm:p-4 sm:leading-8"
           >
             {!input.trim() ? (
               <span className="text-sm text-hs-muted">Pinyin appears here as you type.</span>

@@ -43,18 +43,18 @@ export function FlashcardsTool() {
   }
 
   return (
-    <section aria-labelledby="flashcard-maker-heading" className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-      <div className="hs-card border-hs-line bg-hs-paper p-5 sm:p-6">
+    <section aria-labelledby="flashcard-maker-heading" className="mt-4 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="hs-card border-hs-line bg-hs-paper p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="flashcard-maker-heading" className="hs-display text-2xl font-bold text-hs-ink">
+          <h2 id="flashcard-maker-heading" className="hs-display text-lg font-bold text-hs-ink sm:text-2xl">
             1. Enter words or pick a starter set
           </h2>
           <span className="text-xs font-semibold text-hs-muted">
-            {readyEntries.length} cards ready (max 30)
+            {readyEntries.length} cards ready
           </span>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-2.5 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:mt-3 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {flashcardStarterSets.map((set) => (
             <button
               key={set.id}
@@ -63,25 +63,25 @@ export function FlashcardsTool() {
                 setTitle(set.label.replace(/\s*\(\d+\)$/, ""));
                 setRawWords(set.words.join("\n"));
               }}
-              className="rounded border border-hs-line bg-white px-3 py-1.5 text-xs font-semibold text-hs-ink hover:border-hs-seal hover:text-hs-seal"
+              className="min-h-10 shrink-0 rounded border border-hs-line bg-white px-3 py-1.5 text-xs font-semibold text-hs-ink hover:border-hs-seal hover:text-hs-seal"
             >
               {set.label}
             </button>
           ))}
         </div>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-3 grid gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4">
           <label className="block text-sm font-semibold text-hs-ink">
             Deck title
             <input
               value={title}
               onChange={(event) => setTitle(event.target.value.slice(0, 60))}
-              className="mt-1.5 h-11 w-full rounded border border-hs-line bg-white px-3 text-sm font-normal text-hs-ink outline-none focus:border-hs-link"
+              className="mt-1 h-11 w-full rounded border border-hs-line bg-white px-3 text-sm font-normal text-hs-ink outline-none focus:border-hs-link"
             />
           </label>
           <div className="text-sm font-semibold text-hs-ink">
             Paper size
-            <div className="mt-1.5 flex gap-2">
+            <div className="mt-1 flex gap-2">
               {(["a4", "letter"] as const).map((size) => (
                 <button
                   key={size}
@@ -101,40 +101,40 @@ export function FlashcardsTool() {
           </div>
         </div>
 
-        <label className="mt-4 block text-sm font-semibold text-hs-ink">
-          Vocabulary list (one word per line, Chinese or English)
+        <label className="mt-3 block text-sm font-semibold text-hs-ink sm:mt-4">
+          Vocabulary list (one word per line)
           <textarea
             value={rawWords}
             onChange={(event) => setRawWords(event.target.value)}
-            rows={7}
+            rows={4}
             placeholder={"你好\n谢谢\n朋友"}
-            className="mt-1.5 w-full rounded border border-hs-line bg-white p-3 text-base leading-7 text-hs-ink outline-none focus:border-hs-link"
+            className="mt-1 w-full rounded border border-hs-line bg-white p-3 text-base leading-7 text-hs-ink outline-none focus:border-hs-link sm:min-h-[168px]"
           />
         </label>
 
-        <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-sm text-hs-ink">
+        <label className="mt-3 flex min-h-10 cursor-pointer items-center gap-2.5 text-sm text-hs-ink">
           <input
             type="checkbox"
             checked={hanziOnly}
             onChange={(event) => setHanziOnly(event.target.checked)}
             className="size-4 accent-[#b62822]"
           />
-          <span>Hanzi-only front (hide Pinyin and English for stricter recall)</span>
+          <span>Hanzi-only front (hide Pinyin and English)</span>
         </label>
 
-        <div className="mt-5 flex flex-wrap gap-3 border-t border-hs-line pt-4">
+        <div className="mt-4 flex flex-col gap-2.5 border-t border-hs-line pt-4 sm:flex-row sm:flex-wrap sm:gap-3">
           <button
             type="button"
             disabled={!readyEntries.length}
             onClick={openFlashcardPreview}
-            className="hs-primary-button min-h-11 text-sm"
+            className="hs-primary-button min-h-11 w-full text-sm sm:w-auto"
           >
             <Printer className="size-4" />
             Preview &amp; Download Flashcards PDF ({readyEntries.length})
           </button>
           <Link
             href={`/generator?words=${encodeURIComponent(readyEntries.map((e) => e.hanzi).join("\n"))}`}
-            className="hs-secondary-button min-h-11 text-sm"
+            className="hs-secondary-button min-h-11 w-full text-sm sm:w-auto"
           >
             Edit meanings in generator <ArrowRight className="size-4" />
           </Link>
