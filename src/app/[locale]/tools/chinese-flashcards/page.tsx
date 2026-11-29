@@ -108,8 +108,8 @@ export default function Page() {
         ]}
       />
 
-      <main className="hs-container pb-16 pt-6">
-        <nav aria-label="Breadcrumb" className="text-sm text-hs-muted">
+      <main className="hs-container pb-16 pt-4 sm:pt-6">
+        <nav aria-label="Breadcrumb" className="text-xs text-hs-muted sm:text-sm">
           <Link href="/" className="hover:text-hs-seal">Home</Link>
           <span aria-hidden="true"> / </span>
           <Link href="/tools" className="hover:text-hs-seal">Tools</Link>
@@ -117,13 +117,13 @@ export default function Page() {
           <span aria-current="page" className="text-hs-ink">Printable Chinese Flashcards</span>
         </nav>
 
-        <header className="mt-4 max-w-4xl">
+        <header className="mt-2.5 max-w-4xl sm:mt-4">
           <p className="hs-kicker">Free PDF flashcards · A4 &amp; US Letter</p>
-          <h1 className="hs-display mt-2 text-4xl font-bold leading-tight text-hs-ink sm:text-5xl">
+          <h1 className="hs-display mt-1.5 text-2xl font-bold leading-tight text-hs-ink sm:mt-2 sm:text-4xl lg:text-5xl">
             Printable Chinese Flashcards Maker
           </h1>
-          <p className="mt-3 text-lg leading-8 text-hs-muted">
-            Paste your lesson vocabulary or pick a starter deck below. GridHanzi fills in Pinyin and English cues automatically, then lays out clean cut-ready cards for your printer.
+          <p className="mt-2 text-sm leading-6 text-hs-muted sm:mt-3 sm:text-lg sm:leading-8">
+            Paste your lesson vocabulary or pick a starter deck below to generate clean cut-ready Hanzi, Pinyin, and English flashcards for your printer.
           </p>
         </header>
 

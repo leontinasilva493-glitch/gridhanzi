@@ -53,78 +53,78 @@ export function DictationTool() {
     : "/generator?mode=quiz";
 
   return (
-    <section aria-labelledby="dictation-drill-heading" className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <div className="hs-card border-hs-line bg-white p-6">
+    <section aria-labelledby="dictation-drill-heading" className="mt-4 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="hs-card border-hs-line bg-white p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="hs-kicker" id="dictation-drill-heading">
             Item {entries.length ? safeIndex + 1 : 0} of {entries.length}
           </p>
-          <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-hs-muted">
+          <label className="flex min-h-10 cursor-pointer items-center gap-2 text-xs font-semibold text-hs-muted">
             <input
               type="checkbox"
               checked={slowMode}
               onChange={(event) => setSlowMode(event.target.checked)}
               className="size-4 accent-[#b62822]"
             />
-            Slower speech (0.72x)
+            Slower (0.72x)
           </label>
         </div>
 
         {current ? (
-          <div className="mt-5 rounded border border-hs-line bg-hs-paper p-6 text-center">
+          <div className="mt-3 rounded border border-hs-line bg-hs-paper p-4 text-center sm:mt-5 sm:p-6">
             <p className="text-sm font-semibold text-hs-muted">
               {current.english ? `Meaning cue: ${current.english}` : "Listen and write the characters on paper"}
             </p>
-            <div className="my-5 flex min-h-24 flex-col items-center justify-center">
+            <div className="my-3 flex min-h-16 flex-col items-center justify-center sm:my-5 sm:min-h-24">
               {revealed ? (
                 <>
-                  <p className="hs-hanzi-context text-5xl font-bold text-hs-ink">{current.hanzi}</p>
+                  <p className="hs-hanzi-context text-4xl font-bold text-hs-ink sm:text-5xl">{current.hanzi}</p>
                   {current.pinyin ? (
-                    <p className="mt-2 text-lg font-semibold text-hs-link">{current.pinyin}</p>
+                    <p className="mt-1.5 text-base font-semibold text-hs-link sm:mt-2 sm:text-lg">{current.pinyin}</p>
                   ) : null}
                 </>
               ) : (
-                <p className="text-base text-hs-muted">
-                  Write the characters on paper, then reveal to check your strokes.
+                <p className="text-sm text-hs-muted sm:text-base">
+                  Write on paper, then tap Reveal to check your strokes.
                 </p>
               )}
             </div>
 
-            <div className="flex flex-wrap justify-center gap-3">
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
               <button
                 type="button"
                 onClick={() => speakWord(current.hanzi)}
-                className="hs-primary-button min-h-11 text-sm"
+                className="hs-primary-button min-h-11 px-3 text-xs sm:px-4 sm:text-sm"
               >
-                <Volume2 className="size-4" />
-                Play Mandarin audio
+                <Volume2 className="size-4 shrink-0" />
+                Play audio
               </button>
               <button
                 type="button"
                 onClick={() => setRevealed((r) => !r)}
-                className="hs-secondary-button min-h-11 text-sm"
+                className="hs-secondary-button min-h-11 px-3 text-xs sm:px-4 sm:text-sm"
               >
-                {revealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                {revealed ? "Hide answer" : "Reveal Hanzi"}
+                {revealed ? <EyeOff className="size-4 shrink-0" /> : <Eye className="size-4 shrink-0" />}
+                {revealed ? "Hide" : "Reveal Hanzi"}
               </button>
             </div>
 
             {speechNotice ? (
-              <p role="status" className="mt-4 text-xs leading-5 text-[#7a3b1e]">
+              <p role="status" className="mt-3 text-xs leading-5 text-[#7a3b1e]">
                 {speechNotice}
               </p>
             ) : null}
           </div>
         ) : (
-          <p className="mt-6 text-sm text-hs-muted">Add Chinese words on the right to start a dictation set.</p>
+          <p className="mt-6 text-sm text-hs-muted">Add Chinese words below to start a dictation set.</p>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex gap-2">
-            <button type="button" onClick={() => step(-1)} disabled={entries.length < 2} className="hs-secondary-button text-sm">
+        <div className="mt-4 flex flex-col gap-2.5 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
+          <div className="grid grid-cols-[1fr_1fr_auto] gap-2 sm:flex">
+            <button type="button" onClick={() => step(-1)} disabled={entries.length < 2} className="hs-secondary-button min-h-11 text-sm">
               Previous
             </button>
-            <button type="button" onClick={() => step(1)} disabled={entries.length < 2} className="hs-secondary-button text-sm">
+            <button type="button" onClick={() => step(1)} disabled={entries.length < 2} className="hs-secondary-button min-h-11 text-sm">
               Next word
             </button>
             <button
@@ -133,21 +133,21 @@ export function DictationTool() {
                 setCurrentIndex(0);
                 setRevealed(false);
               }}
-              className="hs-secondary-button text-sm"
+              className="hs-secondary-button min-h-11 px-3 text-sm"
               aria-label="Restart list"
             >
               <RotateCcw className="size-4" />
             </button>
           </div>
-          <Link href={quizSheetHref} className="hs-primary-button text-sm">
+          <Link href={quizSheetHref} className="hs-primary-button min-h-11 w-full text-sm sm:w-auto">
             Print Tingxie (Recall) PDF <ArrowRight className="size-4" />
           </Link>
         </div>
       </div>
 
-      <aside className="hs-card border-hs-line bg-hs-paper p-5">
-        <h2 className="hs-display text-xl font-bold text-hs-ink">Dictation word list</h2>
-        <div className="mt-3 flex flex-wrap gap-1.5">
+      <aside className="hs-card border-hs-line bg-hs-paper p-4 sm:p-5">
+        <h2 className="hs-display text-lg font-bold text-hs-ink sm:text-xl">Dictation word list</h2>
+        <div className="mt-2.5 flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:mt-3 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {dictationStarterSets.map((set) => (
             <button
               key={set.id}
@@ -157,7 +157,7 @@ export function DictationTool() {
                 setCurrentIndex(0);
                 setRevealed(false);
               }}
-              className="rounded border border-hs-line bg-white px-2.5 py-1 text-xs font-semibold text-hs-ink hover:border-hs-seal hover:text-hs-seal"
+              className="min-h-10 shrink-0 rounded border border-hs-line bg-white px-3 py-1.5 text-xs font-semibold text-hs-ink hover:border-hs-seal hover:text-hs-seal"
             >
               {set.label}
             </button>
