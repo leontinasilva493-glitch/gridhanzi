@@ -171,6 +171,18 @@ export function TemplatesPage({ templates }: { templates: WorksheetTemplateSumma
         <header className="mt-3">
           <h1 className="hs-display text-4xl font-bold sm:text-5xl"><UiText>{"Printable Chinese Writing Worksheets"}</UiText></h1>
           <p className="mt-3 max-w-3xl text-lg text-[#566276]"><UiText>{"Choose a ready-made topic, Pinyin, or HSK worksheet, then edit the Hanzi, grid, and paper size before saving a PDF."}</UiText></p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded border border-[#d8c49f] bg-[#fff9ed] px-4 py-3 text-sm text-[#4e5d70]">
+            <span><UiText>{"Need blank practice squares without pre-filled words?"}</UiText></span>
+            <Link href="/grids" className="font-bold text-[#24466e] underline underline-offset-4 hover:text-[#b62822]">
+              Chinese writing grid paper PDF
+            </Link>
+            <Link href="/grids/tian-zi-ge" className="font-semibold text-[#24466e] underline underline-offset-4 hover:text-[#b62822]">
+              Tian Zi Ge PDF
+            </Link>
+            <Link href="/grids/mi-zi-ge" className="font-semibold text-[#24466e] underline underline-offset-4 hover:text-[#b62822]">
+              Mi Zi Ge PDF
+            </Link>
+          </div>
         </header>
 
         <TemplatePurposePicker />

@@ -30,7 +30,7 @@ test("defines the three printable grid landing pages with keyword PDFs", () => {
   assert.deepEqual(
     gridPaperPages.map((page) => page.title),
     [
-      "Free Tian Zi Ge Printable Grid Paper",
+      "Tian Zi Ge Grid Paper PDF (A4 & US Letter) – Free Printable",
       "Free Mi Zi Ge Printable Grid Paper",
       "Chinese Writing Paper - Free Printable Blank Grids (PDF)",
     ],
