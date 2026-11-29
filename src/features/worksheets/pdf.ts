@@ -143,6 +143,16 @@ export async function loadPdfHeaderFont(
   }
 }
 
+export function getPdfCaptureScale(devicePixelRatio?: number, userAgent = ""): number {
+  const ratio = Number.isFinite(devicePixelRatio) && (devicePixelRatio ?? 0) > 0
+    ? (devicePixelRatio as number)
+    : 1.5;
+  const isMobile = /\b(?:Mobile|Android|iPhone|iPad|iPod)\b/i.test(userAgent);
+  const isSafari = /\bSafari\b/i.test(userAgent) && !/\b(?:Chrome|Chromium|CriOS|Edg|EdgA|EdgiOS|OPR|FxiOS)\b/i.test(userAgent);
+  const maxScale = isMobile || isSafari ? 1.5 : 2;
+  return Math.min(maxScale, ratio);
+}
+
 const PDF_ASSET_TIMEOUT_MS = 8_000;
 /** Loading the PDF libraries; a stalled CDN or chunk request fails visibly. */
 const PDF_TOOLS_TIMEOUT_MS = 15_000;
@@ -407,7 +417,7 @@ export async function downloadWorksheetPdf({
       await waitForCaptureFonts(captureFrame.frameDocument, host, guard);
       return await guard.wait(html2canvas(host, {
         backgroundColor: "#ffffff",
-        scale: Math.min(2, window.devicePixelRatio || 1.5),
+        scale: getPdfCaptureScale(window.devicePixelRatio, navigator.userAgent),
         useCORS: true,
         logging: false,
         width: geometry.width,

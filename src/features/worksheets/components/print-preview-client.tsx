@@ -51,6 +51,7 @@ export function PrintPreviewClient({ templateSnapshot, templateSlug }: {
   const [snapshot, setSnapshot] = useState(templateSnapshot ?? fallbackSnapshot);
   const [zoom, setZoom] = useState(85);
   const [pageCount, setPageCount] = useState(1);
+  const [activePageIndex, setActivePageIndex] = useState(0);
   const [showAnswers, setShowAnswers] = useState(true);
   const [backgroundGraphics, setBackgroundGraphics] = useState(true);
   const [paperSize, setPaperSize] = useState<PaperSize>(
@@ -359,8 +360,13 @@ export function PrintPreviewClient({ templateSnapshot, templateSlug }: {
             <Thumbnail
               key={pageIndex}
               label={t(`Page ${pageIndex + 1}`, `第 ${pageIndex + 1} 页`)}
-              selected={pageIndex === 0}
+              selected={pageIndex === Math.min(activePageIndex, Math.max(0, pageCount - 1))}
               tablet={isTablet}
+              onSelect={() => {
+                setActivePageIndex(pageIndex);
+                const pages = printPagesRef.current?.querySelectorAll<HTMLElement>(".hs-paper");
+                pages?.[pageIndex]?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
             />
           ))}
         </aside>
@@ -524,18 +530,27 @@ function Thumbnail({
   label,
   selected,
   tablet,
+  onSelect,
 }: {
   label: string;
   selected?: boolean;
   tablet?: boolean;
+  onSelect: () => void;
 }) {
   return (
-    <div className="mb-7 text-center">
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-current={selected ? "page" : undefined}
+      className="mb-7 block w-full cursor-pointer text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24466e]"
+    >
       <div
-        className={`mx-auto grid w-28 place-items-center bg-white text-xs text-[#8a8f96] shadow-sm ${
+        className={`mx-auto grid w-28 place-items-center bg-white text-xs text-[#8a8f96] shadow-sm transition-colors ${
           tablet ? "aspect-[3/4]" : "aspect-[210/297]"
         } ${
-          selected ? "rounded border-2 border-[#c62d27]" : "border border-[#d8d8d4]"
+          selected
+            ? "rounded border-2 border-[#c62d27]"
+            : "border border-[#d8d8d4] hover:border-[#24466e]"
         }`}
       >
         {label}
@@ -543,6 +558,6 @@ function Thumbnail({
       <p className={`mt-3 text-sm ${selected ? "font-semibold text-[#b62822]" : ""}`}>
         {label}
       </p>
-    </div>
+    </button>
   );
 }

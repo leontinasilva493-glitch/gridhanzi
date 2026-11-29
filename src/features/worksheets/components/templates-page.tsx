@@ -1,5 +1,6 @@
-import { P1LearningLinks } from "./p1-learning-links";
 "use client";
+
+import { P1LearningLinks } from "./p1-learning-links";
 
 import { UiText } from "./ui-text";
 import { TemplatePurposePicker } from "./template-purpose-picker";
@@ -210,7 +211,10 @@ export function TemplatesPage({ templates }: { templates: WorksheetTemplateSumma
                 key={template.slug}
                 className="group overflow-hidden rounded border border-[#ded7ca] bg-[#fffefa] shadow-[0_12px_34px_rgba(23,41,66,0.07)]"
               >
-                <div className="relative overflow-hidden border-b border-[#e2d8ca] bg-[radial-gradient(circle_at_top_left,#fff8e8_0,#f2e9da_52%,#e8ddcb_100%)] p-5">
+                <Link
+                  href={`/worksheet/preview?template=${template.slug}`}
+                  className="relative block overflow-hidden border-b border-[#e2d8ca] bg-[radial-gradient(circle_at_top_left,#fff8e8_0,#f2e9da_52%,#e8ddcb_100%)] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#24466e]"
+                >
                   <span className="absolute right-4 top-4 rounded-full bg-[#172942] px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white"><UiText>{"Printable"}</UiText></span>
                   <WorksheetCardPreview
                     entries={template.previewEntries}
@@ -218,7 +222,7 @@ export function TemplatesPage({ templates }: { templates: WorksheetTemplateSumma
                     chineseTitle={template.chineseTitle}
                     className="mx-auto mt-5 max-w-64 rotate-[-1deg] transition duration-300 group-hover:rotate-0 group-hover:-translate-y-1"
                   />
-                </div>
+                </Link>
                 <div className="p-5">
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#a42b26]">
                     <UiText>{eyebrow}</UiText>
@@ -399,11 +403,16 @@ export function TemplatesPage({ templates }: { templates: WorksheetTemplateSumma
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filtered.map((template) => (
                 <article key={template.slug} className="hs-card overflow-hidden p-3">
-                  <WorksheetCardPreview
-                    entries={template.previewEntries}
-                    title={template.title}
-                    chineseTitle={template.chineseTitle}
-                  />
+                  <Link
+                    href={`/templates/${template.slug}`}
+                    className="block rounded transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24466e]"
+                  >
+                    <WorksheetCardPreview
+                      entries={template.previewEntries}
+                      title={template.title}
+                      chineseTitle={template.chineseTitle}
+                    />
+                  </Link>
                   <h3 className="hs-display mt-4 text-xl font-bold">
                     <Link
                       href={`/templates/${template.slug}`}

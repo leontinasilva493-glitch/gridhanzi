@@ -95,9 +95,12 @@ export function GridPaperIndexPage() {
         <section className="mt-8 grid gap-5 md:grid-cols-3">
           {gridPaperPages.map((page) => (
             <article key={page.slug} className="overflow-hidden rounded border border-[#ded7ca] bg-[#fffefa] shadow-[0_12px_34px_rgba(23,41,66,0.07)]">
-              <div className="border-b border-[#e2d8ca] bg-[radial-gradient(circle_at_top_left,#fff8e8_0,#f2e9da_52%,#e8ddcb_100%)] p-4">
+              <Link
+                href={`/grids/${page.slug}`}
+                className="block border-b border-[#e2d8ca] bg-[radial-gradient(circle_at_top_left,#fff8e8_0,#f2e9da_52%,#e8ddcb_100%)] p-4 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#24466e]"
+              >
                 <GridPaperPreview page={page} />
-              </div>
+              </Link>
               <div className="p-5">
                 <p className="hs-kicker">{page.eyebrow}</p>
                 <h2 className="hs-display mt-2 text-2xl font-bold">{page.slug === "blank" ? "Blank Chinese Writing Paper" : page.eyebrow.split(" /")[0]}</h2>
