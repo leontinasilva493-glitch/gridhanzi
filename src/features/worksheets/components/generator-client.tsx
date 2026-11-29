@@ -5,7 +5,7 @@ import { trackWorksheetEvent } from "../analytics";
 import { UiText } from "./ui-text";
 import { RepeatFillControl } from "./repeat-fill-control";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import {
   AlertCircle,
@@ -195,6 +195,19 @@ function GeneratorEditor({
   }
 
   const review = useMemo(() => reviewWorksheetEntries(entries, settings), [entries, settings]);
+  const deferredPreviewEntries = useDeferredValue(review.ready);
+  const deferredPreviewSettings = useDeferredValue(settings);
+  const compactPreview = useMemo(
+    () => (
+      <WorksheetRenderer
+        entries={deferredPreviewEntries}
+        settings={deferredPreviewSettings}
+        onPageCountChange={setPreviewPageCount}
+        compact
+      />
+    ),
+    [deferredPreviewEntries, deferredPreviewSettings],
+  );
   const completed = review.ready.length;
   const editorTracked = useRef(false);
   useEffect(() => {
@@ -917,18 +930,23 @@ function GeneratorEditor({
  enabled={!!settings.repeatToFill} disabled={!entries.some(entry => /\p{Script=Han}/u.test(entry.hanzi))}
  chinese={locale === "zh"} onChange={repeatToFill => setSettings(current => ({ ...current, repeatToFill }))} />}
             <p className="mb-3 text-sm font-semibold" aria-live="polite">{review.ready.length === 0 ? t("Complete a vocabulary row to see the preview.", "完成词条后即可查看预览。") : previewPageCount > 0 ? t(`Showing page 1 of ${previewPageCount}. Open full preview to see every page.`, `第 1 页，共 ${previewPageCount} 页。完整预览可查看全部页面。`) : t("Calculating pages…", "正在计算页数……")}</p>
+            {review.ready.length > 0 && (
+              <button
+                type="button"
+                onClick={() => openPreview()}
+                className="hs-primary-button mb-3 w-full text-sm"
+              >
+                <Eye className="size-4" />
+                {t("Preview & Download PDF", "完整预览并下载 PDF")}
+              </button>
+            )}
             {review.warnings.length > 0 && <p role="status" className="mb-3 text-sm text-[#657083]">{t("Some optional Pinyin or English fields are empty. These words will still be included in your worksheet.", "部分可选拼音或英文为空，这些汉字仍会保留在字帖中。")}</p>}
             {review.ready.length > 0 ? (
               <div
-                key={settings.profile}
+                key={deferredPreviewSettings.profile}
                 className="hs-profile-preview"
               >
-                <WorksheetRenderer
-                  entries={review.ready}
-                  settings={settings}
-                  onPageCountChange={setPreviewPageCount}
-                  compact
-                />
+                {compactPreview}
               </div>
             ) : (
               <div className="grid aspect-[210/297] place-items-center bg-white text-center text-sm text-[#657083]">

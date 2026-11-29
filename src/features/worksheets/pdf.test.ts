@@ -216,3 +216,23 @@ test("collectPdfCaptureStyles copies readable CSSOM rules and links unreadable c
 test("PDF capture no longer inlines every computed style property", () => {
   assert.equal("preparePdfCaptureClone" in pdfModule, false);
 });
+
+test("getPdfCaptureScale caps Safari and mobile browsers at 1.5 while keeping desktop Chrome crisp", () => {
+  assert.equal(
+    pdfModule.getPdfCaptureScale(2, "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"),
+    2,
+  );
+  assert.equal(
+    pdfModule.getPdfCaptureScale(2, "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"),
+    1.5,
+  );
+  assert.equal(
+    pdfModule.getPdfCaptureScale(3, "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"),
+    1.5,
+  );
+  assert.equal(
+    pdfModule.getPdfCaptureScale(2.5, "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36"),
+    1.5,
+  );
+  assert.equal(pdfModule.getPdfCaptureScale(1, "Mozilla/5.0 (Macintosh) Safari/605.1.15"), 1);
+});
