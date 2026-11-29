@@ -13,6 +13,11 @@ other.
 | --- | --- |
 | `/` | Chinese Character Worksheet Generator |
 | `/generator` | Chinese Worksheet Generator from Your Word List |
+| `/tools` | Free Chinese Learning & Writing Tools Hub |
+| `/tools/chinese-to-pinyin-converter` | Chinese to Pinyin Converter (tone marks, tone numbers, ruby, worksheet PDF handoff) |
+| `/tools/chinese-flashcards` | Printable Chinese Flashcards Maker (A4 & US Letter PDF) |
+| `/tools/chinese-dictation` | Chinese Dictation (Tingxie 听写) Practice & Printable Quiz PDF |
+| `/tools/chinese-name-generator` | Chinese Name Generator & Printable Tian Zi Ge Name Practice Sheet |
 | `/hanzi-gacha` | Hanzi Gacha and Chinese character collection game with a printable worksheet handoff |
 | `/huong-dan-tao-giay-luyen-viet-tieng-trung` | Vietnamese guide to creating Chinese handwriting worksheets |
 | `/english-to-chinese-writing-practice` | English to Chinese Writing Practice |
