@@ -272,8 +272,8 @@ test("core acquisition pages publish focused titles and matching social metadata
     ],
     [
       grids,
-      "Chinese Grid Paper - Free Tian Zi Ge & Mi Zi Ge PDFs",
-      "Print free Chinese grid paper for handwriting practice. Compare Tian Zi Ge, Mi Zi Ge, and plain square PDFs in A4 and US Letter, or create a worksheet from your own Hanzi.",
+      "Chinese Grid Paper PDF (Free Printable A4 & US Letter)",
+      "Download free printable Chinese grid paper PDFs in A4 and US Letter. Compare Tian Zi Ge, Mi Zi Ge, and blank square writing paper, or make a custom Hanzi worksheet.",
     ],
     [
       comparisons,

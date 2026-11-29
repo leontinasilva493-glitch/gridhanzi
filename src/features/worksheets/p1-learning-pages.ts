@@ -1,4 +1,5 @@
 import { HSK_LAUNCH_URL, HSK_SYLLABUS_URL, type Bilingual } from "./hsk-practice-sets";
+import { hskWritingGroupPaths } from "./hsk-writing-groups";
 
 export type LearningSection = { title: Bilingual; paragraphs: Bilingual[] };
 export type LearningPage = {
@@ -111,7 +112,13 @@ export const p1LearningPages: LearningPage[] = [
 ];
 
 export const p1GuidePaths = p1LearningPages.map(page => page.path);
-export const p1BilingualPaths = [...p1GuidePaths, "/templates/hsk-3-0-level-1-writing", "/templates/hsk-3-0-level-2-writing"];
+export const p1BilingualPaths = [
+  ...p1GuidePaths,
+  "/templates/hsk-3-0-level-1-writing",
+  "/templates/hsk-3-0-level-2-writing",
+  "/templates/hsk-3-0-level-3-writing",
+  ...hskWritingGroupPaths,
+];
 
 export const learningNextSteps: Record<string, { href: string; title: Bilingual; reason: Bilingual; afterSection?: number }[]> = {
   "/chinese-basic-strokes": [

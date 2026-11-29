@@ -28,7 +28,7 @@ export const gridPaperPages: GridPaperPage[] = [
     slug: "tian-zi-ge",
     grid: "tian",
     profile: "kids",
-    title: "Free Tian Zi Ge Printable Grid Paper",
+    title: "Tian Zi Ge Grid Paper PDF (A4 & US Letter) – Free Printable",
     description:
       "Free printable Tian Zi Ge (田字格) grid paper PDF for Chinese character writing practice. Download blank tianzige sheets with cross guide lines. No sign-up.",
     h1: "Free Tian Zi Ge (田字格) Printable Grid Paper",

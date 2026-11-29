@@ -33,10 +33,13 @@ test("HSK 3.0 writing group pages preserve the 6 official syllabus groups and ex
   }
 });
 
-test("all 6 HSK 3.0 writing group pages have unique metadata and are indexed once in the sitemap", () => {
+test("all 6 HSK 3.0 writing group pages have unique EN & ZH metadata and are indexed once in the sitemap", () => {
   assert.equal(new Set(hskWritingGroupPages.map((g) => g.title)).size, 6);
+  assert.equal(new Set(hskWritingGroupPages.map((g) => g.titleZh)).size, 6);
   assert.equal(new Set(hskWritingGroupPages.map((g) => g.description)).size, 6);
+  assert.equal(new Set(hskWritingGroupPages.map((g) => g.descriptionZh)).size, 6);
   assert.equal(new Set(hskWritingGroupPages.map((g) => g.heading)).size, 6);
+  assert.equal(new Set(hskWritingGroupPages.map((g) => g.headingZh)).size, 6);
 
   const sitemapPaths = buildPublicSitemapPaths();
   for (const path of hskWritingGroupPaths) {

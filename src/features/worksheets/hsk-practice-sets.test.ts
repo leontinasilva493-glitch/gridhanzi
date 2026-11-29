@@ -1,10 +1,23 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import hskCatalog from "./hsk-catalog.json";
 import official from "./hsk-2025-beginner-source.json";
+import writingCatalog from "./hsk-writing-characters.json";
 import { hskPracticePacks, getHskPracticeEntries } from "./hsk-practice-sets";
 import { cloneTemplateEntries } from "./engine";
 import { p1BilingualPaths } from "./p1-learning-pages";
 import sitemap from "./sitemap";
+
+const level1To3WritingChars = new Set(
+  writingCatalog.groups
+    .filter(group => group.level === "1-2" || group.level === "3")
+    .flatMap(group => group.characters),
+);
+const hsk3Level3Lookup = new Map(
+  (hskCatalog as Array<{ hanzi: string; pinyin: string; system: string; level: string }>)
+    .filter(entry => entry.system === "3.0" && entry.level === "3")
+    .map(entry => [entry.hanzi, entry]),
+);
 
 test("official beginner source preserves all 500 numbered vocabulary rows and combined counts", () => {
   assert.equal(official.entries.length, 500);
@@ -28,21 +41,30 @@ test("selected packs keep exact level membership, source Pinyin and group bounda
       for (const entry of entries) {
         assert.equal(all.has(entry.hanzi), false, entry.hanzi);
         all.add(entry.hanzi);
-        const source = official.entries.find(row => row.hanzi === entry.hanzi && row.level === pack.level);
-        assert.ok(source, `${entry.hanzi} belongs to Level ${pack.level}`);
-        assert.equal(entry.pinyin, source.pinyin);
+        if (pack.level === 3) {
+          const source = hsk3Level3Lookup.get(entry.hanzi);
+          assert.ok(source, `${entry.hanzi} belongs to HSK 3.0 Level 3 catalogue`);
+          assert.equal(entry.pinyin, source.pinyin);
+          for (const ch of [...entry.hanzi]) {
+            assert.ok(level1To3WritingChars.has(ch), `${ch} in ${entry.hanzi} is in Levels 1-3 writing list`);
+          }
+        } else {
+          const source = official.entries.find(row => row.hanzi === entry.hanzi && row.level === pack.level);
+          assert.ok(source, `${entry.hanzi} belongs to Level ${pack.level}`);
+          assert.equal(entry.pinyin, source.pinyin);
+        }
         assert.ok(entry.english);
         assert.equal(entry.status, "complete");
       }
     }
     assert.equal(getHskPracticeEntries(pack.slug, "missing"), undefined);
   }
-  assert.equal(all.size, 60);
+  assert.equal(all.size, 90);
 });
 
-test("all six bilingual landing pages have reciprocal sitemap language entries", () => {
+test("all bilingual landing pages have reciprocal sitemap language entries", () => {
   const entries = sitemap();
-  assert.equal(p1BilingualPaths.length, 6);
+  assert.equal(p1BilingualPaths.length, 13);
   for (const path of p1BilingualPaths) {
     for (const prefix of ["", "/zh"]) {
       const matches = entries.filter(entry => entry.url === `https://gridhanzi.org${prefix}${path}`);

@@ -71,9 +71,23 @@ export function GridPaperIndexPage() {
         </div>
         <header className="mt-3 max-w-4xl">
           <p className="hs-kicker"><UiText>{"Printable Hanzi practice"}</UiText></p>
-          <h1 className="hs-display mt-3 text-4xl font-bold sm:text-5xl"><UiText>{"Free Chinese Grid Paper for Hanzi Writing"}</UiText></h1>
-          <p className="mt-4 text-lg leading-8 text-[#566276]"><UiText>{"Compare three kinds of Hanzi grid paper: Tian Zi Ge has a centre cross, Mi Zi Ge adds diagonal guides, and plain squares have no guides inside. Choose A4 or US Letter to match the paper in your printer."}</UiText></p>
-          <Link href="/templates" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#24466e] hover:text-[#b62822]">
+          <h1 className="hs-display mt-3 text-4xl font-bold sm:text-5xl"><UiText>{"Chinese Grid Paper PDF — Free Printable A4 & US Letter"}</UiText></h1>
+          <p className="mt-4 text-lg leading-8 text-[#566276]"><UiText>{"Download free printable Chinese writing grid paper PDFs with no sign-up. Compare Tian Zi Ge (cross guides), Mi Zi Ge (cross + diagonal guides), and blank square paper in A4 or US Letter."}</UiText></p>
+          <div className="mt-5 flex flex-wrap items-center gap-2.5" aria-label="Quick PDF downloads">
+            <a href="/downloads/tian-zi-ge-grid-paper.pdf" download className="hs-primary-button text-sm">
+              Tian Zi Ge PDF (A4)
+            </a>
+            <a href="/downloads/tian-zi-ge-grid-paper-letter.pdf" download className="hs-secondary-button text-sm">
+              Tian Zi Ge (US Letter)
+            </a>
+            <a href="/downloads/mi-zi-ge-grid-paper.pdf" download className="hs-secondary-button text-sm">
+              Mi Zi Ge PDF (A4)
+            </a>
+            <a href="/downloads/blank-chinese-writing-practice-paper.pdf" download className="hs-secondary-button text-sm">
+              Blank Square PDF (A4)
+            </a>
+          </div>
+          <Link href="/templates" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#24466e] hover:text-[#b62822]">
             Browse filled Chinese writing worksheets <ArrowRight className="size-4" />
           </Link>
         </header>
@@ -104,6 +118,60 @@ export function GridPaperIndexPage() {
           <p className="max-w-2xl text-sm leading-6 text-[#4e5d70]"><UiText>{"Need characters, Pinyin, or tracing guidance printed inside the grid? Build a sheet from your own words."}</UiText></p>
           <Link href="/generator" className="hs-secondary-button"><UiText>{"Make a custom Chinese writing grid"}</UiText> <ArrowRight className="size-4" /></Link>
         </div>
+
+        <section className="hs-card mt-8 p-6 sm:p-8" aria-labelledby="grid-comparison-heading">
+          <p className="hs-kicker"><UiText>{"Grid comparison"}</UiText></p>
+          <h2 id="grid-comparison-heading" className="hs-display mt-2 text-2xl font-bold">
+            <UiText>{"Tian Zi Ge vs. Mi Zi Ge vs. Blank Square Paper"}</UiText>
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-[#5f6d80]">
+            Choose the right Chinese writing grid for your level, then download A4 or US Letter PDFs directly.
+          </p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#ded7ca] text-[#172942]">
+                  <th className="py-2.5 pr-4 font-bold">Grid Type</th>
+                  <th className="py-2.5 pr-4 font-bold">Guide Lines</th>
+                  <th className="py-2.5 pr-4 font-bold">Best For</th>
+                  <th className="py-2.5 font-bold">Printable Page</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e9e2d6] text-[#4e5d70]">
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-[#172942]">Tian Zi Ge (田字格)</td>
+                  <td className="py-3 pr-4">Horizontal + vertical centre cross</td>
+                  <td className="py-3 pr-4">Beginners, kids, HSK 1–3 everyday handwriting balance</td>
+                  <td className="py-3">
+                    <Link href="/grids/tian-zi-ge" className="font-semibold text-[#24466e] underline underline-offset-4 hover:text-[#b62822]">
+                      Tian Zi Ge PDF
+                    </Link>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-[#172942]">Mi Zi Ge (米字格)</td>
+                  <td className="py-3 pr-4">Centre cross + two diagonal lines</td>
+                  <td className="py-3 pr-4">Stroke slant, calligraphy, complex multi-radical Hanzi</td>
+                  <td className="py-3">
+                    <Link href="/grids/mi-zi-ge" className="font-semibold text-[#24466e] underline underline-offset-4 hover:text-[#b62822]">
+                      Mi Zi Ge PDF
+                    </Link>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-[#172942]">Blank Square Paper (方格纸)</td>
+                  <td className="py-3 pr-4">Plain square outline, no inner guides</td>
+                  <td className="py-3 pr-4">Dictation, composition, intermediate &amp; HSK 4–9 recall</td>
+                  <td className="py-3">
+                    <Link href="/grids/blank" className="font-semibold text-[#24466e] underline underline-offset-4 hover:text-[#b62822]">
+                      Blank Grid PDF
+                    </Link>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         <section className="hs-card mt-8 p-6 sm:p-8">
           <h2 className="hs-display text-2xl font-bold"><UiText>{"Frequently asked questions"}</UiText></h2>
