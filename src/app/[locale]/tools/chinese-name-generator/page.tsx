@@ -8,9 +8,9 @@ import { StructuredData } from "@/features/worksheets/components/structured-data
 import { buildPageSeoMetadata, toAbsoluteUrl } from "@/features/worksheets/seo";
 
 const PATH = "/tools/chinese-name-generator";
-const TITLE = "Chinese Name Generator & Printable Name Practice Sheet";
+const TITLE = "Free Chinese Name Generator with Meaning & Pinyin";
 const DESCRIPTION =
-  "Get natural 3-character Chinese name ideas matched to your English name and style, with Pinyin, character meanings, and a free Tian Zi Ge PDF to practise writing it.";
+  "Generate natural male, female, or neutral Chinese names from your English name. See Pinyin, character meanings, and print a free Tian Zi Ge sheet to write it.";
 
 const surnameGuide = [
   { hanzi: "林", pinyin: "Lín", initials: "L, R", note: "Forest — widely used across Mainland China, Taiwan, and Southeast Asia." },
@@ -122,7 +122,7 @@ export default function Page() {
         <header className="mt-4 max-w-4xl">
           <p className="hs-kicker">Curated surname + given-name ideas</p>
           <h1 className="hs-display mt-2 text-4xl font-bold leading-tight text-hs-ink sm:text-5xl">
-            Chinese Name Generator &amp; Writing Practice
+            Free Chinese Name Generator with Meaning &amp; Pinyin
           </h1>
           <p className="mt-3 text-lg leading-8 text-hs-muted">
             Enter your English name and pick a style to get three natural-sounding Chinese name ideas with Pinyin and character meanings. Open any suggestion in Tian Zi Ge paper to practise writing it by hand.
@@ -134,7 +134,7 @@ export default function Page() {
         <section className="hs-card mt-10 border-hs-line bg-white p-6 sm:p-8" aria-labelledby="name-structure-heading">
           <p className="hs-kicker">Naming conventions</p>
           <h2 id="name-structure-heading" className="hs-display mt-1 text-2xl font-bold text-hs-ink">
-            How a natural Chinese name is structured
+            How Chinese names work (Surname + Given Name)
           </h2>
           <div className="mt-4 grid gap-5 md:grid-cols-3">
             <div className="rounded border border-hs-line bg-hs-paper p-4">
